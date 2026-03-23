@@ -1,0 +1,152 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: radial-gradient(circle at top, #0f172a, #020617);
+  color: #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  min-height: 100vh;
+  padding: 40px 20px;
+}
+
+/* Main heading */
+h2 {
+  font-size: 42px;
+  margin-bottom: 40px;
+  color: #38bdf8;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+/* Container wrapper: left-right layout */
+.container-wrapper {
+  display: flex;
+  gap: 40px; /* space between containers */
+  justify-content: center;
+  width: 100%;
+  max-width: 1200px;
+  flex-wrap: wrap; /* stack on small screens */
+}
+
+/* Left and right containers */
+.container, .container2 {
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  backdrop-filter: blur(12px);
+  padding: 40px 50px;
+  border-radius: 16px;
+  box-shadow: 0 0 30px rgba(59, 130, 246, 0.2);
+  text-align: center;
+  flex: 1;
+  min-width: 350px;
+  max-width: 500px; /* increased size */
+}
+.box{
+  display: flex;
+  flex-direction: row;
+}
+/* Sub-heading inside container */
+h1 {
+  margin-bottom: 25px;
+  font-size: 18px;
+  color: #94a3b8;
+}
+
+/* File input */
+input[type="file"] {
+  display: block;
+  margin: 15px auto;
+  font-size: 14px;
+  padding: 8px;
+  width: 90%;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  background: #020617;
+  color: #94a3b8;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+input[type="file"]:hover {
+  border-color: #38bdf8;
+}
+
+/* Container 1 buttons */
+.container > button:not(.feedback-btn) {
+  margin: 18px auto;
+  padding: 12px;
+  width: 100%;
+  font-size: 16px;
+  font-weight: bold;
+  background: linear-gradient(90deg, #2563eb, #38bdf8);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.container > button:not(.feedback-btn):hover {
+  box-shadow: 0 0 12px #38bdf8;
+  transform: translateY(-2px);
+}
+
+/* Container 2 buttons stacked vertically and wider */
+.container2 button {
+  display: block;
+  width: 80%; /* wider buttons */
+  margin: 15px auto;
+  padding: 14px;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #2563eb, #38bdf8);
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.container2 button:hover {
+  box-shadow: 0 0 15px #38bdf8;
+  transform: translateY(-2px);
+}
+
+#result {
+  margin-top: 25px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #e2e8f0;
+  background: rgba(2, 6, 23, 0.8);
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid #334155;
+}
+
+/* Feedback button (if used) */
+.feedback-btn {
+  display: inline-block;
+  width: auto;
+  margin-top: 8px;
+  padding: 4px 8px;
+  font-size: 11px;
+  background: transparent;
+  color: #38bdf8;
+  border: 1px solid #38bdf8;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.feedback-btn:hover {
+  background: #38bdf8;
+  color: #020617;
+}

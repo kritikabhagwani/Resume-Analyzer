@@ -1,0 +1,62 @@
+body {
+    font-family: 'Orbitron', sans-serif;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    color: #00ffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+  }
+
+  /* Heading */
+  h2 {
+    color: #00ffff;
+    text-align: center;
+    font-size: 2.2rem;
+    text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff, 0 0 30px #00ffff;
+    margin-bottom: 30px;
+  }
+
+  /* Job list container */
+  #jobList {
+    list-style: none;
+    padding: 0;
+    width: 100%;
+    max-width: 500px;
+  }
+
+  /* Each job item */
+  #jobList li {
+    background: rgba(0, 255, 255, 0.05);
+    margin: 12px 0;
+    padding: 15px 20px;
+    border: 1px solid #00ffff;
+    border-radius: 12px;
+    box-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff inset;
+    font-size: 1.1rem;
+    color: #00ffff;
+    text-shadow: 0 0 5px #00ffff;
+    transition: 0.3s ease-in-out;
+    cursor: pointer;
+  }
+
+  /* Hover effect */
+  #jobList li:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px #00ffff, 0 0 40px #00ffff inset;
+  }
+
+  /* Scrollbar futuristic style */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #1a1a2e;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #00ffff;
+    border-radius: 4px;
+  }

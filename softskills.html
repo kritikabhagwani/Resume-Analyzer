@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AI Soft Skill Analyzer</title>
+  <!-- Futuristic Theme CSS -->
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+
+    body {
+      font-family: 'Orbitron', sans-serif;
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      color: #00ffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      min-height: 100vh;
+      padding: 20px;
+      margin: 0;
+    }
+
+    h2 {
+      text-align: center;
+      text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff;
+      margin-bottom: 20px;
+      font-size: 2rem;
+    }
+
+    textarea {
+      width: 100%;
+      max-width: 600px;
+      height: 150px;
+      background: #1f1f1f;
+      color: #00ffff;
+      border-radius: 8px;
+      border: 1px solid #00ffff;
+      padding: 10px;
+      font-size: 14px;
+      resize: none;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 25px;
+      background: #00ffff;
+      color: #121212;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px #00ffff;
+    }
+
+    #results {
+      margin-top: 25px;
+      max-width: 600px;
+      text-align: center;
+      font-size: 16px;
+    }
+
+    #results p {
+      margin: 8px 0;
+    }
+
+    strong {
+      color: #ff00ff;
+      text-shadow: 0 0 5px #ff00ff;
+    }
+  </style>
+</head>
+<body>
+
+<h2>AI Soft Skill Analyzer</h2>
+
+<textarea id="resumeInput" placeholder="Add Your Skills here..."></textarea>
+<br>
+<button id="analyzeBtn">Analyze Soft Skills</button>
+
+<div id="results"></div>
+
+<!-- JS Logic -->
+<script>
+  // List of common soft skills
+  const softSkillsList = [
+    "communication",
+    "teamwork",
+    "leadership",
+    "adaptability",
+    "creativity",
+    "time management",
+    "problem solving",
+    "critical thinking",
+    "collaboration",
+    "work ethic"
+  ];
+
+  const analyzeBtn = document.getElementById("analyzeBtn");
+  const resultsDiv = document.getElementById("results");
+
+  analyzeBtn.addEventListener("click", () => {
+    const resumeText = document.getElementById("resumeInput").value.toLowerCase();
+
+    // Detect soft skills mentioned in resume
+    const detectedSkills = softSkillsList.filter(skill => resumeText.includes(skill));
+
+    // Detect missing soft skills
+    const missingSkills = softSkillsList.filter(skill => !resumeText.includes(skill));
+
+    // Display results dynamically in the DOM
+    if(detectedSkills.length > 0) {
+      resultsDiv.innerHTML = `
+        <p>✅ Detected Soft Skills: <strong>${detectedSkills.join(", ")}</strong></p>
+        <p>⚠ Missing Soft Skills: <strong>${missingSkills.join(", ")}</strong></p>
+      `;
+    } else {
+      resultsDiv.innerHTML = `<p>⚠ No soft skills detected. Consider adding: <strong>${missingSkills.join(", ")}</strong></p>`;
+    }
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>LinkedIn Job Fit Analyzer</title>
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: radial-gradient(circle at top, #0f172a, #020617);
+      color: #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+
+    h2 {
+      font-size: 42px;
+      margin-bottom: 40px;
+      color: #38bdf8;
+      letter-spacing: 2px;
+      text-align: center;
+    }
+
+    .container-wrapper {
+      display: flex;
+      gap: 40px;
+      justify-content: center;
+      width: 100%;
+      max-width: 1200px;
+      flex-wrap: wrap;
+    }
+
+    .container, .container2 {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      backdrop-filter: blur(12px);
+      padding: 40px 50px;
+      border-radius: 16px;
+      box-shadow: 0 0 30px rgba(59, 130, 246, 0.2);
+      text-align: center;
+      flex: 1;
+      min-width: 350px;
+      max-width: 500px;
+    }
+
+    input[type="text"] {
+      display: block;
+      margin: 15px auto;
+      font-size: 14px;
+      padding: 10px;
+      width: 90%;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      background: #020617;
+      color: #94a3b8;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    input[type="text"]:hover {
+      border-color: #38bdf8;
+    }
+
+    button {
+      display: block;
+      width: 80%;
+      margin: 15px auto;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #2563eb, #38bdf8);
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      box-shadow: 0 0 15px #38bdf8;
+      transform: translateY(-2px);
+    }
+
+    #result {
+      margin-top: 25px;
+      font-size: 16px;
+      font-weight: bold;
+      color: #e2e8f0;
+      background: rgba(2, 6, 23, 0.8);
+      padding: 12px;
+      border-radius: 6px;
+      border: 1px solid #334155;
+    }
+  </style>
+</head>
+<body>
+
+<h2>LinkedIn Job Fit Analyzer</h2>
+
+<div class="container-wrapper">
+  <!-- Left container: Input LinkedIn -->
+  <div class="container">
+    <h1>Enter LinkedIn Profile</h1>
+    <input type="text" id="linkedinInput" placeholder="Paste LinkedIn profile URL here">
+    <button onclick="analyzeLinkedIn()">Analyze</button>
+    <div id="result">Your Job Fit Score</div>
+  </div>
+
+</div>
+
+<script>
+  // Example job keywords for fit analysis
+  const jobKeywords = ["javascript","react","node","java","developer","c","c++","css","html","git","teamwork","leadership","ui/ux"];
+
+  function analyzeLinkedIn() {
+    const linkedinURL = document.getElementById("linkedinInput").value.toLowerCase();
+
+    // Simulate extracting profile content from URL (for demo, use URL text)
+    const profileText = linkedinURL.replace(/[^a-z0-9]/g," "); // remove symbols, split words
+
+    const profileWords = profileText.split(/\s+/);
+
+    // Count matching keywords
+    const matchedKeywords = jobKeywords.filter(word => profileWords.includes(word));
+
+    const score = Math.round((matchedKeywords.length / jobKeywords.length) * 100);
+
+    // Missing keywords
+    const missing = jobKeywords.filter(word => !profileWords.includes(word));
+
+    document.getElementById("result").innerHTML = `
+      ✅ Matched Keywords: <strong>${matchedKeywords.join(", ")}</strong><br>
+      ⚠ Missing Keywords: <strong>${missing.join(", ")}</strong><br>
+      💯 Job Fit Score: <strong>${score}%</strong>
+    `;
+  }
+</script>
+
+</body>
+</html>
